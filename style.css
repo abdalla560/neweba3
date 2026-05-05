@@ -1,0 +1,389 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Cairo', sans-serif; 
+}
+
+body { 
+    background: #f8f9fa; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+/* ========== NAVBAR ========== */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 1rem 5%; 
+    background: rgba(255,255,255,0.95); 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h2 { 
+    color: #667eea; 
+    font-size: 1.8rem; 
+}
+
+.links { 
+    display: flex; 
+    list-style: none; 
+    gap: 2rem; 
+}
+
+.links a { 
+    color: #333; 
+    text-decoration: none; 
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.links a:hover { color: #667eea; }
+
+.hamburger-btn, .close-btn { 
+    color: #333; 
+    font-size: 2rem; 
+    cursor: pointer; 
+    display: none; 
+}
+
+.login-btn { 
+    background: linear-gradient(45deg, #667eea, #764ba2); 
+    color: white; 
+    padding: 0.8rem 1.5rem; 
+    border-radius: 30px; 
+    text-decoration: none; 
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.login-btn:hover { transform: translateY(-2px); }
+
+/* ========== SEARCH HERO ========== */
+.search-hero {
+    min-height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1571896349840-0d6f3213c9f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.search-container h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 1rem; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.search-container p { 
+    font-size: 1.5rem; 
+    margin-bottom: 2rem; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.search-box {
+    display: flex;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255,255,255,0.95);
+    padding: 1.5rem;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.search-box input, .search-box select { 
+    flex: 1; 
+    min-width: 160px; 
+    padding: 1.2rem 1.5rem; 
+    border: 2px solid #e9ecef; 
+    border-radius: 25px; 
+    font-size: 1rem; 
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.search-box input:focus, .search-box select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.search-box button {
+    padding: 1.2rem 3rem;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+
+.search-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+}
+
+/* ========== QUICK FEATURES ========== */
+.quick-features { 
+    padding: 5rem 5%; 
+    background: #f8f9fa; 
+}
+
+.feature-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 3rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.feature-card { 
+    background: white; 
+    padding: 3rem 2rem; 
+    border-radius: 20px; 
+    text-align: center; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    transition: transform 0.3s; 
+}
+
+.feature-card:hover { 
+    transform: translateY(-10px); 
+}
+
+.feature-card .material-symbols-rounded { 
+    font-size: 4rem; 
+    color: #667eea; 
+    display: block; 
+    margin-bottom: 1.5rem; 
+}
+
+.feature-card h3 { 
+    font-size: 1.6rem; 
+    margin-bottom: 1rem; 
+    color: #333; 
+}
+
+/* ========== ABOUT SECTION ========== */
+.about { 
+    padding: 6rem 5%; 
+    background: white; 
+    text-align: center; 
+}
+
+.about h2 { 
+    font-size: 2.8rem; 
+    margin-bottom: 2rem; 
+    color: #333;
+    position: relative;
+}
+
+.about h2::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    position: absolute;
+    bottom: -10px;
+    right: 50%;
+    transform: translateX(50%);
+}
+
+.features { 
+    display: flex; 
+    gap: 4rem; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    margin-top: 4rem; 
+}
+
+.feature { 
+    max-width: 400px; 
+    transition: transform 0.3s;
+}
+
+.feature:hover { transform: translateY(-10px); }
+
+.feature span { 
+    font-size: 4rem; 
+    color: #667eea; 
+    display: block; 
+    margin-bottom: 1.5rem; 
+}
+
+.feature h3 { 
+    font-size: 1.5rem; 
+    margin-bottom: 1rem; 
+    color: #333;
+}
+
+.feature a { color: #667eea; text-decoration: none; font-weight: 600; }
+
+/* ========== CTA SECTION ========== */
+.cta-section { 
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e); 
+    color: white; 
+    padding: 6rem 5%; 
+    text-align: center; 
+}
+
+.cta-content h2 { 
+    font-size: 3rem; 
+    margin-bottom: 1rem; 
+}
+
+.cta-content p { 
+    font-size: 1.3rem; 
+    margin-bottom: 3rem; 
+    opacity: 0.95;
+}
+
+.cta-buttons { 
+    display: flex; 
+    gap: 2rem; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    margin-top: 3rem; 
+}
+
+.cta-btn { 
+    padding: 1.2rem 3rem; 
+    border-radius: 50px; 
+    text-decoration: none; 
+    font-weight: 600; 
+    font-size: 1.1rem; 
+    transition: all 0.3s; 
+}
+
+.cta-btn.primary { 
+    background: white; 
+    color: #ff6b6b; 
+}
+
+.cta-btn.secondary { 
+    background: rgba(255,255,255,0.2); 
+    color: white; 
+    border: 2px solid white; 
+}
+
+.cta-btn:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+}
+
+/* ========== FOOTER ========== */
+.footer { 
+    background: linear-gradient(135deg, #333, #222); 
+    color: white; 
+    padding: 4rem 5% 2rem; 
+}
+
+.footer-content { 
+    display: flex; 
+    gap: 4rem; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    margin-bottom: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+.footer-section { 
+    flex: 1; 
+    min-width: 200px;
+}
+
+.footer-section h3, .footer-section h4 { 
+    margin-bottom: 1.5rem; 
+    color: #667eea;
+}
+
+.footer-section ul { 
+    list-style: none; 
+}
+
+.footer-section a { 
+    color: #ccc; 
+    text-decoration: none; 
+    display: block; 
+    margin-bottom: 0.8rem;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover { 
+    color: #667eea; 
+}
+
+.social-links { 
+    display: flex; 
+    gap: 1.5rem; 
+    margin-top: 1rem; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    padding-top: 2rem; 
+    border-top: 1px solid #555; 
+    font-size: 0.9rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .features { flex-direction: column; align-items: center; gap: 3rem; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 768px) { 
+    .hamburger-btn { display: block; } 
+    .links { 
+        position: fixed; 
+        top: 0; 
+        right: -100%; 
+        width: 300px; 
+        height: 100vh; 
+        background: rgba(255,255,255,0.98); 
+        flex-direction: column; 
+        padding-top: 6rem; 
+        transition: 0.4s; 
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+    } 
+    .links.active { right: 0; } 
+    .search-container h1 { font-size: 2.5rem; } 
+    .search-box { 
+        flex-direction: column; 
+        padding: 1.5rem 1rem; 
+    }
+    .search-box input, .search-box select { 
+        min-width: 100%; 
+        margin-bottom: 1rem;
+    }
+    .footer-content { 
+        flex-direction: column; 
+        text-align: center; 
+        gap: 2rem; 
+    }
+}
+
+@media (max-width: 480px) {
+    .search-container h1 { font-size: 2rem; }
+    .navbar { padding: 1rem 3%; }
+    .about, .quick-features, .cta-section { padding: 3rem 3%; }
+}

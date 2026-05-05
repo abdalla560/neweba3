@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نويبع بوك — أكبر منصة حجوزات في نويبع</title>
+<meta name="description" content="حجز كامبات وفنادق نويبع بأفضل الأسعار، تقييمات حقيقية، لوحة تحكم لأصحاب الكامبات">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #0077B6;
+    --primary-dark: #023E8A;
+    --primary-light: #90E0EF;
+    --accent: #F77F00;
+    --accent-light: #FFBE0B;
+    --sea: #00B4D8;
+    --sand: #F4A261;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --text: #1A1A2E;
+    --text-muted: #64748B;
+    --border: rgba(0,119,182,0.15);
+    --card-bg: rgba(255,255,255,0.95);
+    --nav-h: 70px;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(0,119,182,0.12);
+    --shadow-lg: 0 8px 40px rgba(0,119,182,0.2);
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    gap: 2rem;
+    box-shadow: 0 2px 20px rgba(0,119,182,0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-wave {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--sea));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(0,119,182,0.3);
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--accent); }
+
+  nav .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    flex: 1;
+    justify-content: center;
+  }
+
+  nav .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  nav .nav-links a:hover {
+    color: var(--primary);
+    background: rgba(0,119,182,0.08);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    padding: 8px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(0,119,182,0.08);
+    border-color: var(--primary);
+  }
+
+  .btn-primary {
+    padding: 9px 20px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,119,182,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0,119,182,0.4);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: calc(100vh - var(--nav-h));
+    background:
+      linear-gradient(180deg, rgba(2,62,138,0.72) 0%, rgba(0,119,182,0.55) 40%, rgba(0,180,216,0.35) 100%),
+      url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--off-white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    animation: fadeDown 0.7s 0.1s ease both;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-light);
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+  /* ===== SEARCH BOX ===== */
+  .search-box {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 880px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: fadeUp 0.7s 0.3s ease both;
+    position: relative;
+    z-index: 10;
+  }
+
+  .search-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+
+  .s-tab {
+    flex: 1;
+    padding: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .s-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,119,182,0.3);
+  }
+
+  .s-tab:not(.active):hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .search-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .s-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .s-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .s-field input,
+  .s-field select {
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--off-white);
+    transition: all 0.2s;
+    width: 100%;
+    outline: none;
+    direction: rtl;
+  }
+
+  .s-field input:focus,
+  .s-field select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0,119,182,0.1);
+  }
+
+  .btn-search {
+    height: 46px;
+    padding: 0 24px;
+    background: linear-gradient(135deg, var(--accent), #e67e22);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(247,127,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(247,127,0,0.5);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 50px;
+    background: var(--border);
+    align-self: center;
+  }
+
+  /* ===== PARTNER STRIP ===== */
+  .partner-strip {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .partner-strip span {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .partner-item {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+    opacity: 0.45;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+    cursor: default;
+  }
+
+  .partner-item:hover { opacity: 0.75; }
+
+  /* ===== SECTIONS ===== */
+  .section-wrap {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(0,119,182,0.08);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(0,119,182,0.15);
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ===== CAMP CARDS ===== */
+  .camps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .camp-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .camp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+
+  .card-img {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .camp-card:hover .card-img img { transform: scale(1.06); }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .card-fav {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .card-fav:hover { transform: scale(1.15); }
+
+  .card-body { padding: 1.25rem; }
+
+  .card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .stars { color: var(--accent-light); font-size: 13px; letter-spacing: 1px; }
+  .rating-num { font-size: 13px; font-weight: 700; color: var(--text); }
+  .rating-count { font-size: 12px; color: var(--text-muted); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .card-loc {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .card-features {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .feature-chip {
+    background: rgba(0,119,182,0.07);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(0,119,182,0.12);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .price-box .price-main {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .price-box .price-unit {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .btn-book {
+    padding: 8px 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-book:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  .view-all-wrap {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  .btn-view-all {
+    padding: 12px 36px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-view-all:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,119,182,0.3);
+  }
+
+  /* ===== FEATURES SECTION ===== */
+  .features-outer {
+    padding: 0 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .features-wrap {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--sea) 100%);
+    border-radius: 24px;
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .features-wrap::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .features-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .features-wrap .section-title { color: white; text-align: center; margin-bottom: 0.5rem; }
+  .features-wrap .section-desc { color: rgba(255,255,255,0.7); text-align: center; margin-bottom: 2.5rem; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-4px);
+  }
+
+  .feat-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .feat-title { font-size: 15px; font-weight: 800; color: white; margin-bottom: 6px; }
+  .feat-desc { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step-card { text-align: center; padding: 2rem 1.5rem; }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--primary), var(--sea));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 16px rgba(0,119,182,0.35);
+  }
+
+  .step-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== DEALS ===== */
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .deal-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .deal-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+    transform: translateX(-4px);
+  }
+
+  .deal-emoji { font-size: 2.5rem; flex-shrink: 0; }
+  .deal-info .deal-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .deal-info .deal-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; line-height: 1.5; }
+
+  .deal-tag {
+    display: inline-block;
+    background: rgba(247,127,0,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(247,127,0,0.2);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .review-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .reviewer-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-size: 15px; font-weight: 800; color: var(--text); }
+  .reviewer-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .review-stars {
+    color: var(--accent-light);
+    font-size: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .review-text::before {
+    content: '"';
+    font-size: 2rem;
+    color: var(--primary-light);
+    font-family: Georgia, serif;
+    line-height: 0;
+    vertical-align: -0.5rem;
+    margin-left: 4px;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    text-align: center;
+    padding: 4rem 2rem 5rem;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '🌊';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.07;
+    bottom: -20px;
+    left: -20px;
+    transform: rotate(-20deg);
+    pointer-events: none;
+  }
+
+  .cta-box h2 { font-size: 2rem; font-weight: 900; color: white; margin-bottom: 1rem; }
+  .cta-box p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.7; margin-bottom: 2rem; }
+
+  .cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-white {
+    padding: 12px 28px;
+    background: white;
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  .btn-outline-white {
+    padding: 12px 28px;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.5);
+    color: white;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline-white:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: white;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.8);
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .social-links { display: flex; gap: 10px; }
+
+  .social-link {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .social-link:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .footer-col h4 { font-size: 15px; font-weight: 800; color: white; margin-bottom: 1rem; }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-col ul a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--primary-light); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  .footer-badges { display: flex; gap: 8px; }
+
+  .footer-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .search-fields { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+    .features-wrap { padding: 2.5rem 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .search-fields { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 1rem; }
+    .stat-divider { display: none; }
+    .cta-box { padding: 2.5rem 1.5rem; }
+    .hero { padding: 2rem 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-wave">🌊</div>
+    <div class="logo-text">نويبع <span>بوك</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="camps.html">🏕️ الكامبات</a></li>
+    <li><a href="hotels.html">🏨 الفنادق</a></li>
+    <li><a href="search.html">🔍 البحث</a></li>
+    <li><a href="deals.html">💰 العروض</a></li>
+    <li><a href="owner-dashboard.html">📊 لوحة التحكم</a></li>
+    <li><a href="bookings.html">📅 حجوزاتي</a></li>
+    <li><a href="#about">ℹ️ من نحن</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn-ghost">🔐 دخول</a>
+    <button class="btn-primary" onclick="window.location.href='register.html'">إنشاء حساب</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-badge">
+    <div class="dot"></div>
+    أكبر منصة حجوزات في نويبع · 5,000+ تقييم موثق
+  </div>
+  <h1>اكتشف جنة <em>نويبع</em><br>واحجز بكل سهولة</h1>
+  <p>50+ كامب و20+ فندق بأفضل الأسعار المضمونة — تقييمات حقيقية من عملاء حقيقيين — دعم فوري 24/7</p>
+
+  <div class="search-box">
+    <div class="search-tabs">
+      <button class="s-tab active" onclick="setTab(this)">🏕️ كامبات</button>
+      <button class="s-tab" onclick="setTab(this)">🏨 فنادق</button>
+      <button class="s-tab" onclick="setTab(this)">🎁 باقات</button>
+    </div>
+    <div class="search-fields">
+      <div class="s-field">
+        <label>الموقع أو الكامب</label>
+        <input type="text" placeholder="ابحث عن كامب، فندق، موقع...">
+      </div>
+      <div class="s-field">
+        <label>تاريخ الوصول</label>
+        <input type="date" id="checkin">
+      </div>
+      <div class="s-field">
+        <label>تاريخ المغادرة</label>
+        <input type="date" id="checkout">
+      </div>
+      <div class="s-field">
+        <label>ابحث الآن</label>
+        <button class="btn-search" onclick="window.location.href='search.html'">🔍 ابحث</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">50<span>+</span></div>
+    <div class="stat-label">كامب مسجل</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">20<span>+</span></div>
+    <div class="stat-label">فندق ومنتجع</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">5000<span>+</span></div>
+    <div class="stat-label">تقييم موثق</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">24<span>/7</span></div>
+    <div class="stat-label">دعم متواصل</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">98<span>%</span></div>
+    <div class="stat-label">رضا العملاء</div>
+  </div>
+</div>
+
+<!-- ===== PARTNER STRIP ===== -->
+<div class="partner-strip">
+  <span>شركاؤنا:</span>
+  <div class="partner-item">MOON BEACH</div>
+  <div class="partner-item">NUWEIBA VILLAGE</div>
+  <div class="partner-item">CORAL REEF</div>
+  <div class="partner-item">HABIBA CAMP</div>
+  <div class="partner-item">TARABIN RESORT</div>
+  <div class="partner-item">BLUE LAGOON</div>
+</div>
+
+<!-- ===== CAMPS SECTION ===== -->
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-tag">🏕️ الكامبات المميزة</div>
+    <h2 class="section-title">أشهر كامبات نويبع</h2>
+    <p class="section-desc">اختار من بين أفضل الكامبات بتقييمات حقيقية وصور واقعية</p>
+  </div>
+  <div class="camps-grid">
+
+    <a href="camp-details.html" class="camp-card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="كامب الشاطئ الذهبي">
+        <div class="card-badge">⭐ الأعلى تقييماً</div>
+        <button class="card-fav" onclick="toggleFav(event,this)">🤍</button>
+      </div>
+      <div class="card-body">
+        <div class="card-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9</span>
+          <span class="rating-count">(312 تقييم)</span>
+        </div>
+        <div class="card-title">كامب الشاطئ الذهبي</div>
+        <div class="card-loc">📍 نويبع المدينة — على البحر مباشرة</div>
+        <div class="card-features">
+          <span class="feature-chip">🏊 حمام سباحة</span>
+          <span class="feature-chip">🤿 غطس</span>
+          <span class="feature-chip">🍽️ مطعم</span>
+          <span class="feature-chip">🚤 قوارب</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-box">
+            <div class="price-main">350 جنيه</div>
+            <div class="price-unit">لليلة / للشخص</div>
+          </div>
+          <button class="btn-book">احجز الآن</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="camp-details.html" class="camp-card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?w=600&q=80" alt="كامب حبيبة">
+        <div class="card-badge" style="background:#10b981">🔥 الأكثر حجزاً</div>
+        <button class="card-fav" onclick="toggleFav(event,this)">🤍</button>
+      </div>
+      <div class="card-body">
+        <div class="card-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.8</span>
+          <span class="rating-count">(487 تقييم)</span>
+        </div>
+        <div class="card-title">كامب حبيبة الأصلي</div>
+        <div class="card-loc">📍 طرابين — هدوء وطبيعة</div>
+        <div class="card-features">
+          <span class="feature-chip">🌴 شاليهات</span>
+          <span class="feature-chip">🐪 رحلات</span>
+          <span class="feature-chip">🔥 حفلات</span>
+          <span class="feature-chip">📶 واي فاي</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-box">
+            <div class="price-main">280 جنيه</div>
+            <div class="price-unit">لليلة / للشخص</div>
+          </div>
+          <button class="btn-book">احجز الآن</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="camp-details.html" class="camp-card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1445308394109-4ec2920981b1?w=600&q=80" alt="منتجع المرجان">
+        <div class="card-badge" style="background:#8b5cf6">💎 فاخر</div>
+        <button class="card-fav" onclick="toggleFav(event,this)">🤍</button>
+      </div>
+      <div class="card-body">
+        <div class="card-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-num">4.7</span>
+          <span class="rating-count">(198 تقييم)</span>
+        </div>
+        <div class="card-title">منتجع المرجان الفاخر</div>
+        <div class="card-loc">📍 نويبع — فيوردات العقبة</div>
+        <div class="card-features">
+          <span class="feature-chip">🛁 جاكوزي</span>
+          <span class="feature-chip">🧘 سبا</span>
+          <span class="feature-chip">🌅 إشراق</span>
+          <span class="feature-chip">🍷 بار</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-box">
+            <div class="price-main">520 جنيه</div>
+            <div class="price-unit">لليلة / للشخص</div>
+          </div>
+          <button class="btn-book">احجز الآن</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="camp-details.html" class="camp-card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=600&q=80" alt="كامب النجوم">
+        <button class="card-fav" onclick="toggleFav(event,this)">🤍</button>
+      </div>
+      <div class="card-body">
+        <div class="card-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9</span>
+          <span class="rating-count">(142 تقييم)</span>
+        </div>
+        <div class="card-title">كامب النجوم الصحراوي</div>
+        <div class="card-loc">📍 وادي حضن — تجربة صحراوية</div>
+        <div class="card-features">
+          <span class="feature-chip">⛺ خيام فاخرة</span>
+          <span class="feature-chip">🌙 جولات ليلية</span>
+          <span class="feature-chip">🐫 ركوب جمال</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-box">
+            <div class="price-main">420 جنيه</div>
+            <div class="price-unit">لليلة / للشخص</div>
+          </div>
+          <button class="btn-book">احجز الآن</button>
+        </div>
+      </div>
+    </a>
+
+  </div>
+  <div class="view-all-wrap">
+    <button class="btn-view-all" onclick="window.location.href='camps.html'">عرض كل الكامبات →</button>
+  </div>
+</div>
+
+<!-- ===== FEATURES SECTION ===== -->
+<div class="features-outer">
+  <div class="features-wrap">
+    <div class="section-title">ليه نويبع بوك؟</div>
+    <div class="section-desc">المنصة الوحيدة اللي بتجمع كل حجوزات نويبع في مكان واحد</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feat-icon">🏆</span>
+        <div class="feat-title">أفضل الأسعار مضمونة</div>
+        <div class="feat-desc">لو لقيت سعر أرخص، هنرجعلك الفرق فوراً بدون أسئلة</div>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">✅</span>
+        <div class="feat-title">تقييمات حقيقية 100%</div>
+        <div class="feat-desc">كل التقييمات من عملاء أتحقق من حجزهم فعلياً</div>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🔒</span>
+        <div class="feat-title">دفع آمن ومضمون</div>
+        <div class="feat-desc">حجزك محمي بأحدث تقنيات التشفير والحماية الإلكترونية</div>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🚀</span>
+        <div class="feat-title">تأكيد فوري</div>
+        <div class="feat-desc">تأكيد الحجز في ثوانٍ مع رسالة وإيميل للمتابعة</div>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">💬</span>
+        <div class="feat-title">دعم 24/7</div>
+        <div class="feat-desc">فريق خدمة العملاء جاهز دايماً على واتساب وشات مباشر</div>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">❌</span>
+        <div class="feat-title">إلغاء مجاني</div>
+        <div class="feat-desc">إلغاء مجاني قبل 48 ساعة من موعد الحجز بدون رسوم</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-tag">📌 خطوات بسيطة</div>
+    <h2 class="section-title">كيف تحجز في 4 خطوات؟</h2>
+    <p class="section-desc">عملية الحجز بسيطة وسريعة — مش هتاخد أكتر من دقيقتين</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">ابحث واختار</div>
+      <div class="step-desc">استخدم فلاتر البحث الذكية لتلاقي الكامب اللي يناسب ميزانيتك وتفضيلاتك</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">راجع التفاصيل</div>
+      <div class="step-desc">اتفرج على الصور، اقرأ التقييمات الحقيقية، وشوف كل الخدمات المتاحة</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">ادفع بأمان</div>
+      <div class="step-desc">اختار طريقة الدفع المناسبة — كارت، محفظة إلكترونية، أو عند الوصول</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">استمتع بالرحلة</div>
+      <div class="step-desc">استلم تأكيدك فوراً وامشي على طول — كل حاجة مجهزة ليك</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DEALS ===== -->
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-tag">💰 عروض حصرية</div>
+    <h2 class="section-title">أحسن العروض دلوقتي</h2>
+    <p class="section-desc">عروض لفترة محدودة — احجز بسرعة قبل ما تخلص</p>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <div class="deal-emoji">🎉</div>
+      <div class="deal-info">
+        <div class="deal-title">عرض الأسبوع — كامب حبيبة</div>
+        <div class="deal-desc">ليلتين + وجبات + رحلة صحراوية بسعر خيالي</div>
+        <span class="deal-tag">خصم 40% · ينتهي الجمعة</span>
+      </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-emoji">🌊</div>
+      <div class="deal-info">
+        <div class="deal-title">باقة الغطس — المرجان</div>
+        <div class="deal-desc">إقامة + معدات غطس + مرشد مع شهادة من PADI</div>
+        <span class="deal-tag">خصم 25% · 12 مقعد فقط</span>
+      </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-emoji">👨‍👩‍👧</div>
+      <div class="deal-info">
+        <div class="deal-title">باقة العائلة — الشاطئ الذهبي</div>
+        <div class="deal-desc">إقامة عائلية كاملة لـ4 أفراد مع أنشطة للأطفال مجاناً</div>
+        <span class="deal-tag">خصم 30% · عرض الصيف</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-tag">💬 تقييمات العملاء</div>
+    <h2 class="section-title">إيه اللي بيقولوه عنا؟</h2>
+    <p class="section-desc">تقييمات حقيقية من عملاء حجزوا معانا فعلاً</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#0077b6,#00b4d8)">أح</div>
+        <div>
+          <div class="reviewer-name">أحمد مصطفى</div>
+          <div class="reviewer-meta">القاهرة · حجز كامب حبيبة</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">تجربة لا تُنسى خالص! الكامب كان نضيف والموظفين محترمين، والبحر جنة. هنرجع تاني قريباً إن شاء الله</div>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f77f00,#ffbe0b)">سم</div>
+        <div>
+          <div class="reviewer-name">سمر علي</div>
+          <div class="reviewer-meta">الإسكندرية · حجز منتجع المرجان</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">الموقع سهل جداً وعملية الحجز كانت في دقيقتين. الكامب كان أحسن بكتير من توقعاتي والمنظر من الخيمة لا يوصف</div>
+    </div>
+    <div class="review-card">
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">مح</div>
+        <div>
+          <div class="reviewer-name">محمد كريم</div>
+          <div class="reviewer-meta">الجيزة · حجز كامب النجوم</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">جبت أهلي معايا وكلهم انبسطوا جداً. الأطفال لعبوا في البحر والكبار اتبسطوا بالهدوء. شكراً نويبع بوك على الاختيار الحلو</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CTA ===== -->
+<div class="cta-section">
+  <div class="cta-box">
+    <h2>جاهز تسافر نويبع؟ 🌊</h2>
+    <p>انضم لأكتر من 50,000 مسافر اختاروا نويبع بوك لحجوزاتهم — الحجز سريع، الأسعار أفضل، والتجربة لا تُنسى</p>
+    <div class="cta-btns">
+      <button class="btn-white" onclick="window.location.href='camps.html'">🏕️ احجز كامب دلوقتي</button>
+      <button class="btn-outline-white" onclick="window.location.href='owner-dashboard.html'">📊 أضف كامبك</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="about">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="width:44px;height:44px;background:linear-gradient(135deg,#0077b6,#00b4d8);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🌊</div>
+      <p>نويبع بوك — أكبر منصة حجوزات كامبات وفنادق في نويبع. نوفر أفضل الأسعار والتجارب السياحية للمسافرين من كل مكان.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">📷</a>
+        <a class="social-link" href="#">💬</a>
+        <a class="social-link" href="#">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>استكشف</h4>
+      <ul>
+        <li><a href="camps.html">الكامبات</a></li>
+        <li><a href="hotels.html">الفنادق</a></li>
+        <li><a href="packages.html">الباقات السياحية</a></li>
+        <li><a href="deals.html">العروض والخصومات</a></li>
+        <li><a href="map.html">خريطة نويبع</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الحساب</h4>
+      <ul>
+        <li><a href="register.html">إنشاء حساب</a></li>
+        <li><a href="login.html">تسجيل الدخول</a></li>
+        <li><a href="bookings.html">حجوزاتي</a></li>
+        <li><a href="profile.html">الملف الشخصي</a></li>
+        <li><a href="owner-dashboard.html">لوحة تحكم المالك</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="tel:01234567890">📞 01234567890</a></li>
+        <li><a href="mailto:info@nuweiba-book.com">✉️ info@nuweiba-book.com</a></li>
+        <li><a href="#">💬 واتساب 24/7</a></li>
+        <li><a href="contact.html">ℹ️ من نحن</a></li>
+        <li><a href="terms.html">📋 الشروط والخصوصية</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 نويبع بوك — جميع الحقوق محفوظة</p>
+    <div class="footer-badges">
+      <div class="footer-badge">🔒 SSL آمن</div>
+      <div class="footer-badge">✅ موثق رسمياً</div>
+      <div class="footer-badge">🏆 أفضل منصة 2024</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function setTab(btn) {
+    document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Favorite toggle
+  function toggleFav(e, btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  }
+
+  // Auto-fill dates
+  const today = new Date();
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+  if (checkin && checkout) {
+    checkin.value = today.toISOString().split('T')[0];
+    const future = new Date(today);
+    future.setDate(future.getDate() + 3);
+    checkout.value = future.toISOString().split('T')[0];
+  }
+
+  // Sticky nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 30px rgba(0,119,182,0.15)'
+      : '0 2px 20px rgba(0,119,182,0.08)';
+  });
+</script>
+</body>
+</html>
